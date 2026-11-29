@@ -1,5 +1,9 @@
-font-family = CodeNewRoman Nerd Font
-font-size = 15
+font-family = Monaspace Neon NF
+font-family-italic = Monaspace Radon NF
+font-family-bold-italic = Monaspace Radon NF
+font-style = medium
+font-style-italic = medium
+font-size = 14
 font-thicken = true
 
 adjust-underline-thickness = 1
