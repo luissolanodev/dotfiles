@@ -24,6 +24,8 @@ so new files never show up in `status` until added.
 - Conventional commits, one line, no body, no parentheses in the scope:
   `feat: add zsh setup`, `chore: update ghostty config`. Not `chore(ghostty): ...`.
 - Confirm the commit message with the user before committing. Ask before pushing.
+- Stage only the files touched for the task. If `dot status` shows other modified files, leave
+  them out and mention them to the user.
 
 ## Where things live
 
@@ -44,6 +46,14 @@ Not in this repo: nvim (its own repo at `~/.config/nvim`), plugin code
 
 ## Parity rule
 
+Before editing any config, ask: can this behave differently on the fish machine and the zsh
+machine? If so, apply it to both in the same change, or say explicitly why it only applies to one.
+
+Already shared (edit once): `starship.toml`, `env.sh`, tmux, ghostty, Brewfile. Needs a
+counterpart in each shell: colors and highlighting, keybindings, completions, prompt hooks,
+anything under `fish/` or `zsh/`. When a setting is mirrored, leave a "keep in sync with ..."
+comment on both sides.
+
 Every shell-facing change lands in both shells in the same change. Where each kind goes:
 
 | Change | fish | zsh |
@@ -56,6 +66,8 @@ Every shell-facing change lands in both shells in the same change. Where each ki
 | Plugin | `fisher install`, which updates `fish_plugins` | line in `.zsh_plugins.txt` |
 | Tool init (zoxide, starship) | `conf.d/<tool>.fish` | `eval "$(<tool> init zsh)"` in `.zshrc` |
 | CLI tool or app | `Brewfile` / `Brewfile.personal` | same |
+| Autosuggestion / syntax colors | `set -g fish_color_*` in `config.fish` | `ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE`, `ZSH_HIGHLIGHT_STYLES[...]` in `.zshrc` (after the antidote load) |
+| Keybinding | `bind` in `config.fish` | `bindkey` in `.zshrc` |
 
 Node is nvm in both: nvm.fish in fish (default set by `nvm_default_version` in `conf.d/env.fish`),
 nvm-sh in zsh (`NVM_DIR=$XDG_CONFIG_HOME/nvm`). Don't swap in mise or fnm; work doesn't allow them.
@@ -71,6 +83,9 @@ nvm-sh in zsh (`NVM_DIR=$XDG_CONFIG_HOME/nvm`). Don't swap in mise or fnm; work 
   (which loads plugin conf.d). Keep env before fisher so nvm sees its default.
 - zsh PATH goes in `.zprofile`, not `.zshenv`: macOS `path_helper` reorders PATH after `.zshenv`.
 - Homebrew lives at `/opt/homebrew` here and `~/homebrew` at work; both shells check both.
+- When scripting edits to files with Nerd Font icons (`starship.toml`), match by structure, not
+  by the icon characters (they look empty and silently fail to match). Grep afterwards to
+  confirm the edit landed.
 
 ## Verify before reporting done
 
@@ -83,3 +98,7 @@ fish -n <file>    # syntax
 zsh -n <file>     # syntax
 brew bundle check --global
 ```
+
+Only the machine you're on can be tested (fish at home, zsh in a clean env). In the final
+report, say what was verified and what wasn't, e.g. "verified: fish and zsh here; not verified
+on the work machine (`~/homebrew`)".
