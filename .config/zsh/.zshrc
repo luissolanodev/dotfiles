@@ -23,6 +23,13 @@ export ANTIDOTE_HOME="$XDG_DATA_HOME/antidote"
 source $HOMEBREW_PREFIX/opt/antidote/share/antidote/antidote.zsh
 antidote load $ZDOTDIR/.zsh_plugins.txt $XDG_CACHE_HOME/zsh/plugins.zsh
 
+# Italic accents (Dank Mono). Keep in sync with fish_color_* in fish/config.fish.
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8,italic'
+ZSH_HIGHLIGHT_STYLES[comment]='fg=8,italic'
+ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=blue,italic'
+ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=cyan,italic'
+ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=cyan,italic'
+
 # Key bindings
 bindkey -e
 bindkey '^ ' autosuggest-accept
