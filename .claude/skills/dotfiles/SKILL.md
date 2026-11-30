@@ -99,6 +99,12 @@ zsh -n <file>     # syntax
 brew bundle check --global
 ```
 
+A variable being set doesn't mean the style renders. macOS zsh 5.9 (the work machine) has no
+`italic` in `region_highlight`, only `bold`, `standout`, `underline`, `fg=`, `bg=`. An invalid
+attribute in `ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE` / `ZSH_HIGHLIGHT_STYLES` breaks the highlight
+(suggestion stays gray after accepting). Check a style against `man zshzle`, not just by echoing it.
+Italics in zsh need a newer zsh; starship italics are plain ANSI and work everywhere.
+
 Only the machine you're on can be tested (fish at home, zsh in a clean env). In the final
 report, say what was verified and what wasn't, e.g. "verified: fish and zsh here; not verified
 on the work machine (`~/homebrew`)".
