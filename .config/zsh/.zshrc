@@ -34,6 +34,9 @@ ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=cyan'
 
 # Key bindings
 bindkey -e
+# Words are letters and digits only, so Option+Backspace stops at every punctuation
+# character (/ - _ . = :), like fish. zsh's default WORDCHARS treats those as part of a word.
+WORDCHARS=''
 bindkey '^ ' autosuggest-accept
 
 # Tools
