@@ -23,12 +23,14 @@ export ANTIDOTE_HOME="$XDG_DATA_HOME/antidote"
 source $HOMEBREW_PREFIX/opt/antidote/share/antidote/antidote.zsh
 antidote load $ZDOTDIR/.zsh_plugins.txt $XDG_CACHE_HOME/zsh/plugins.zsh
 
-# Italic accents (Dank Mono). Keep in sync with fish_color_* in fish/config.fish.
-ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8,italic'
-ZSH_HIGHLIGHT_STYLES[comment]='fg=8,italic'
-ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=blue,italic'
-ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=cyan,italic'
-ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=cyan,italic'
+# Colors only: zsh 5.9 (macOS) has no `italic` attribute in region_highlight, so an
+# `italic` here is invalid and breaks the highlight (suggestion stays gray after accepting).
+# fish gets italics via fish_color_* in fish/config.fish; zsh can't until a newer zsh.
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
+ZSH_HIGHLIGHT_STYLES[comment]='fg=8'
+ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=blue'
+ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=cyan'
+ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=cyan'
 
 # Key bindings
 bindkey -e
