@@ -114,7 +114,9 @@
         "diagramHints": true,
         "diagramHintsWhen": "every",
         "latex": false,
-        "namedFileLinks": false
+        "namedFileLinks": false,
+        "promptFillColor": "#1a1b26",
+        "replyFillColor": "#1a1b26"
       }
     }
   },
